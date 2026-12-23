@@ -21,6 +21,8 @@ template itself.
    `gh api -X PATCH repos/<org>/<repo> -f 'security_and_analysis[secret_scanning][status]=enabled' -f 'security_and_analysis[secret_scanning_push_protection][status]=enabled'`
    and `gh api -X PUT repos/<org>/<repo>/vulnerability-alerts`.
 6. Add the repo to the conformance probe TARGETS.
+7. Create the agent PR labels, which the template does not copy:
+   [AGENT_PR_LABELS.md](https://github.com/fjcloudaiconsulting/.github/blob/main/AGENT_PR_LABELS.md#creating-the-labels-in-a-repo).
 
 The first run on `main` is red by design (the image build has no `HEAD^` to diff against), and `release`
 fails until the App from step 1 exists.
